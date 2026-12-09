@@ -26,6 +26,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Godot
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.7.2
+          include-templates: true
+
+      - name: Export entrega 7 for Web
+        shell: bash
+        run: |
+          cd entrega-7-roldan-marcos
+          mkdir -p export
+          godot --headless --editor --path . --import --quit
+          godot --headless --path . --export-release Web export/index.html
+
       - name: Prepare website
         run: |
           mkdir -p _site/entrega-3
@@ -39,6 +53,9 @@ jobs:
 
           mkdir -p _site/entrega-6
           cp -r entrega-6-roldan-marcos/export/* _site/entrega-6/
+
+          mkdir -p _site/entrega-7
+          cp -r entrega-7-roldan-marcos/export/* _site/entrega-7/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
