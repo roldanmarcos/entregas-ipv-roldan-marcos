@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/Fx 1.ogg-822973c710b4e5124ef658cdc0855f4f.ogg
 [params]
 
 loop=false
-loop_offset=0
-bpm=0
+loop_offset=0.0
+bpm=0.0
 beat_count=0
 bar_beats=4

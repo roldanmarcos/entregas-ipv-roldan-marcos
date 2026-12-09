@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cg28tsh130r5e"]
 
 [ext_resource type="Script" uid="uid://cjakipi4uujt2" path="res://src/screens/components/action_input.gd" id="1_ha0ah"]
+[ext_resource type="FontFile" uid="uid://bqt658n8k8iip" path="res://assets/fonts/DungeonFont.ttf" id="2_vs2xu"]
 
 [node name="ActionInput" type="PanelContainer" unique_id=1803677006]
 script = ExtResource("1_ha0ah")
@@ -15,9 +16,10 @@ layout_mode = 2
 [node name="Input" type="Label" parent="HBoxContainer/Panel" unique_id=661087511]
 unique_name_in_owner = true
 layout_mode = 2
-text = "A"
+theme_override_constants/line_spacing = 3
+theme_override_fonts/font = ExtResource("2_vs2xu")
 
 [node name="Action" type="Label" parent="HBoxContainer" unique_id=1885649925]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Move Left"
+theme_override_fonts/font = ExtResource("2_vs2xu")

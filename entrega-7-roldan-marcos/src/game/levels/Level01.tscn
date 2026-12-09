@@ -21,7 +21,8 @@
 [ext_resource type="PackedScene" uid="uid://diqw6av3b16vy" path="res://src/game/entities/player/weapons/SwordWeapon.tscn" id="14_onhse"]
 [ext_resource type="Script" uid="uid://elxua0bu3ocy" path="res://src/game/environment/CallbackArguments.gd" id="14_uyki1"]
 [ext_resource type="PackedScene" uid="uid://d1x7egwwqxvb3" path="res://src/game/entities/player/weapons/StaffWeapon.tscn" id="19_xcfqc"]
-[ext_resource type="AudioStream" uid="uid://dt82u8gkdku0o" path="res://assets/sound/bgm/Tracks/Ambience 2.ogg" id="22_ilqdu"]
+[ext_resource type="AudioStream" uid="uid://c772st76abwhx" path="res://assets/sound/bgm/Tracks/Ambience 1.ogg" id="22_ilqdu"]
+[ext_resource type="AudioStream" uid="uid://cp5fy7yb8225c" path="res://assets/sound/bgm/Tracks/Fx 1.ogg" id="23_rhdan"]
 
 [sub_resource type="Resource" id="Resource_rp77q"]
 script = ExtResource("14_uyki1")
@@ -490,6 +491,10 @@ callbacks = Array[ExtResource("14_uyki1")]([SubResource("Resource_lbp3h"), SubRe
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Triggers/TriggerArea5" unique_id=1913430546]
 position = Vector2(-0.75, -351.5)
 shape = SubResource("RectangleShape2D_wqx7g")
+
+[node name="AmbientMusic2" type="AudioStreamPlayer" parent="." unique_id=478114751]
+stream = ExtResource("23_rhdan")
+autoplay = true
 
 [node name="AmbientMusic" type="AudioStreamPlayer" parent="." unique_id=1219547876]
 stream = ExtResource("22_ilqdu")

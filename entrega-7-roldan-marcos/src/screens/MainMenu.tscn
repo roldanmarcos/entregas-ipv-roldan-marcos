@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://cnb73q0156ujd" path="res://assets/textures/mouse/pointer.png" id="10"]
 [ext_resource type="Script" uid="uid://dkvs1wsa1kgy5" path="res://src/screens/options_menu.gd" id="11_a078r"]
 [ext_resource type="PackedScene" uid="uid://cg28tsh130r5e" path="res://src/screens/components/ActionInput.tscn" id="12_t4mfc"]
-[ext_resource type="AudioStream" uid="uid://c772st76abwhx" path="res://assets/sound/bgm/Tracks/Ambience 1.ogg" id="13_pxlw4"]
+[ext_resource type="AudioStream" uid="uid://dt82u8gkdku0o" path="res://assets/sound/bgm/Tracks/Ambience 2.ogg" id="13_pxlw4"]
 
 [sub_resource type="AtlasTexture" id="2"]
 atlas = ExtResource("8")
@@ -124,12 +124,12 @@ border_width_bottom = 1
 border_color = Color(0.2901961, 0.2901961, 0.2901961, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t4mfc"]
-bg_color = Color(0.56341887, 0.28164095, 0.11649906, 1)
+bg_color = Color(0.12243723, 0.15797296, 0.17980269, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0, 0.9405073, 0.6767296, 1)
+border_color = Color(0.53640324, 0.4892918, 0.2932472, 1)
 corner_radius_top_left = 15
 corner_radius_top_right = 15
 corner_radius_bottom_right = 15
@@ -195,7 +195,7 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_tkluq")
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_a078r")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_a078r")
-text = "REPLACE THIS NAME"
+text = "Deserted"
 label_settings = SubResource("LabelSettings_t4mfc")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -349,6 +349,41 @@ action_name = "Saltar"
 layout_mode = 2
 action_input = "D"
 action_name = "Move Right"
+
+[node name="ActionInput4" parent="CanvasLayer/OptionsMenu/MainPanel/ScrollContainer/VBoxContainer" unique_id=1940608649 instance=ExtResource("12_t4mfc")]
+layout_mode = 2
+action_input = "Space"
+action_name = "Jump"
+
+[node name="ActionInput5" parent="CanvasLayer/OptionsMenu/MainPanel/ScrollContainer/VBoxContainer" unique_id=265091453 instance=ExtResource("12_t4mfc")]
+layout_mode = 2
+action_input = "Shift"
+action_name = "Dash"
+
+[node name="ActionInput6" parent="CanvasLayer/OptionsMenu/MainPanel/ScrollContainer/VBoxContainer" unique_id=27201436 instance=ExtResource("12_t4mfc")]
+layout_mode = 2
+action_input = "Button_Left"
+action_name = "Attack 1"
+
+[node name="ActionInput7" parent="CanvasLayer/OptionsMenu/MainPanel/ScrollContainer/VBoxContainer" unique_id=299756462 instance=ExtResource("12_t4mfc")]
+layout_mode = 2
+action_input = "Button_Right"
+action_name = "Attack 2"
+
+[node name="ActionInput8" parent="CanvasLayer/OptionsMenu/MainPanel/ScrollContainer/VBoxContainer" unique_id=335300795 instance=ExtResource("12_t4mfc")]
+layout_mode = 2
+action_input = "Button_Middle"
+action_name = "Attack 3"
+
+[node name="ActionInput9" parent="CanvasLayer/OptionsMenu/MainPanel/ScrollContainer/VBoxContainer" unique_id=940012041 instance=ExtResource("12_t4mfc")]
+layout_mode = 2
+action_input = "Button_Wheel_Up"
+action_name = "Next"
+
+[node name="ActionInput10" parent="CanvasLayer/OptionsMenu/MainPanel/ScrollContainer/VBoxContainer" unique_id=200023608 instance=ExtResource("12_t4mfc")]
+layout_mode = 2
+action_input = "Button_Wheel_Down"
+action_name = "Prev"
 
 [node name="ReturnButton" type="Button" parent="CanvasLayer/OptionsMenu/MainPanel" unique_id=564995824]
 layout_mode = 1
