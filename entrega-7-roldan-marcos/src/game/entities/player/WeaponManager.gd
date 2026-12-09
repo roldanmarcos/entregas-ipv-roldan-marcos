@@ -6,7 +6,7 @@ extends Node2D
 ## El patrón usado es un State Machine, siendo el Manager la
 ## Máquina de Estados y las armas los States.
 
-var projectile_container: Node: set = _set_projectile_container
+var projectile_container: Node : set = _set_projectile_container
 
 var existing_weapons: Array = []
 var weapons_list: Array = []
@@ -18,10 +18,8 @@ var current_weapon: AbstractWeapon
 func add_weapon(weapon_scene: PackedScene) -> void:
 	if existing_weapons.has(weapon_scene):
 		return
-	if weapon_scene == null:
-		print("Wat")
 	existing_weapons.push_back(weapon_scene)
-	call_deferred("_add_weapon", weapon_scene)
+	_add_weapon.call_deferred(weapon_scene)
 
 
 ## Función que instancia, inicializa y agrega el arma nueva a
@@ -48,12 +46,12 @@ func _set_projectile_container(container: Node) -> void:
 
 ## Callback regular de actualización del arma. Se encarga de rotar
 ## de armas en caso de que se llame con los botones correspondientes.
-func update_weapon(delta: float, character, can_attack: bool = true) -> void:
+func update_weapon(delta: float, character: Node, can_attack: bool = true) -> void:
 	if current_weapon:
 		current_weapon.update_weapon(delta, character, can_attack)
-		if Input.is_action_just_released("weapon_next"):
+		if Input.is_action_just_released(&"weapon_next"):
 			_switch_next_weapon()
-		elif Input.is_action_just_released("weapon_prev"):
+		elif Input.is_action_just_released(&"weapon_prev"):
 			_switch_prev_weapon()
 
 

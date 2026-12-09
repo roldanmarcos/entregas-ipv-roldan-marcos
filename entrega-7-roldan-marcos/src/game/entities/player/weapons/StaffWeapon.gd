@@ -11,26 +11,27 @@ extends AbstractWeapon
 
 @onready var weapon_tip: Node2D = $WeaponTip
 @onready var fx_anim: AnimationPlayer = $FXAnim
-@onready var mana_bar: ProgressBar = $"%ManaBar"
 
-@export var projectile_scenes: Array # (Array, PackedScene)
+@export var projectile_scenes: Array[PackedScene]
 @export var mana_drain: PackedFloat32Array = PackedFloat32Array([2.0, 1.0, 5.0])
 
-@export var anim_map: Dictionary = {
-	ATT_TYPE.PRIMARY: "bolt",
-	ATT_TYPE.SECONDARY: "wind",
-	ATT_TYPE.SPECIAL: "fire"
+@export var anim_map: Dictionary[AbstractWeapon.ATT_TYPE, StringName] = {
+	ATT_TYPE.PRIMARY: &"bolt",
+	ATT_TYPE.SECONDARY: &"wind",
+	ATT_TYPE.SPECIAL: &"fire"
 }
 
 var aim_point: Vector2
 var fire_tween: Tween
 
-var character
+var character: Player
 
 
 func enter() -> void:
 	super.enter()
 	fx_anim.play("RESET")
+	await fx_anim.animation_finished
+	rotation = deg_to_rad(-90)
 
 
 func exit() -> void:
@@ -38,10 +39,11 @@ func exit() -> void:
 	if fire_tween:
 		fire_tween.kill()
 	fx_anim.play("RESET")
+	await fx_anim.animation_finished
 	rotation = deg_to_rad(-90)
 
 
-func update_weapon(delta: float, character, can_attack: bool = true) -> void:
+func update_weapon(_delta: float, p_character: Node, can_attack: bool = true) -> void:
 	if fx_anim.is_playing():
 		## Acá solo me mantengo apuntando si tengo habilitada esa función.
 		## Esto es como corrección de apuntado para compensar por el delay
@@ -50,11 +52,12 @@ func update_weapon(delta: float, character, can_attack: bool = true) -> void:
 	elif can_attack:
 		## Y sino, manejo el disparo acorde al drenado de Mana que corresponde.
 		for input in input_map.keys():
-			if Input.is_action_just_pressed(input) && character.mana >= mana_drain[input_map[input]]:
+			if (
+				Input.is_action_just_pressed(input) &&
+				p_character.mana >= mana_drain[input_map[input]]
+			):
 				attack(input_map[input])
-				self.character = character
-	mana_bar.max_value = character.max_mana
-	mana_bar.value = character.mana
+				self.character = p_character
 
 
 func attack(type: int) -> void:
@@ -69,8 +72,9 @@ func attack(type: int) -> void:
 ## La animación de disparo llama a esta función que va a ser la que instancie
 ## el proyectil
 func _fire(type: int) -> void:
-	projectile_scenes[type].instantiate().initialize(
-		projectile_container,
+	var projectile_instance: Node = projectile_scenes[type].instantiate()
+	projectile_container.add_child(projectile_instance)
+	projectile_instance.initialize(
 		weapon_tip.global_position,
 		global_position.direction_to(weapon_tip.global_position))
 	

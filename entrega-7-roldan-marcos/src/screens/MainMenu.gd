@@ -17,23 +17,16 @@ extends Node
 ## la documentación para experimentar
 
 @export var level_manager_scene: PackedScene
-
-@export var mouse_cursor: Texture2D
-
-@onready var start_animation: AnimationPlayer = $StartAnimation
+@export var mouse_cursor: Texture
 
 
 func _ready() -> void:
 	Input.set_custom_mouse_cursor(mouse_cursor)
 
 
-func _on_StartButton_pressed() -> void:
-	start_animation.play("start")
-
-
-func _on_ExitButton_pressed() -> void:
-	get_tree().quit()
-
-
-func _transition_start() -> void:
+func _on_start_button_pressed() -> void:
 	get_tree().change_scene_to_packed(level_manager_scene)
+
+
+func _on_exit_button_pressed() -> void:
+	get_tree().quit()

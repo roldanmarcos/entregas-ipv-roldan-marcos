@@ -1,5 +1,5 @@
-extends Node2D
-class_name AbstractWeapon
+@abstract
+class_name AbstractWeapon extends Node2D
 
 ## Interfaz para un arma usable por el Player.
 ## Presenta al menos 3 tipos de ataque diferentes, mapeados a
@@ -15,13 +15,12 @@ enum ATT_TYPE {
 	SPECIAL
 }
 
-@export var weapon_icon: Texture2D
+@export var weapon_icon: Texture
 @export var input_map: Dictionary = {
 	"attack_weapon1": ATT_TYPE.PRIMARY,
 	"attack_weapon2": ATT_TYPE.SECONDARY,
 	"attack_weapon3": ATT_TYPE.SPECIAL
 }
-@export var weapon_tutorial: PackedScene
 
 var projectile_container: Node
 
@@ -35,5 +34,5 @@ func exit() -> void:
 	hide()
 
 
-func update_weapon(delta: float, character, can_attack: bool = true) -> void:
-	return
+@abstract
+func update_weapon(delta: float, character: Node, can_attack: bool = true) -> void

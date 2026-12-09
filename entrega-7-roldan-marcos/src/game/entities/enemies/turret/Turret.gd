@@ -21,8 +21,6 @@ signal hp_changed(hp, max_hp)
 var target: Node2D
 var projectile_container: Node
 
-var velocity: Vector2 = Vector2.ZERO
-
 @export var max_hp: int = 5
 var hp: int = max_hp
 ## Flag de ayuda para saber identificar el estado de actividad
@@ -43,7 +41,7 @@ func initialize(container, turret_pos, projectile_container) -> void:
 
 func _fire() -> void:
 	if target != null:
-		var proj_instance: Node = projectile_scene.instance()
+		var proj_instance: Node = projectile_scene.instantiate()
 		if projectile_container == null:
 			projectile_container = get_parent()
 		proj_instance.initialize(
@@ -57,7 +55,7 @@ func _fire() -> void:
 func _can_see_target() -> bool:
 	if target == null:
 		return false
-	raycast.set_target_position(raycast.to_local(target.global_position))
+	raycast.target_position = raycast.to_local(target.global_position)
 	raycast.force_raycast_update()
 	return raycast.is_colliding() && raycast.get_collider() == target
 
@@ -77,9 +75,8 @@ func _handle_deacceleration(delta: float) -> void:
 # Abstraemos la función de movimiento
 func apply_movement() -> void:
 	set_velocity(velocity)
-	set_up_direction(Vector2.UP)
+	up_direction = Vector2.UP
 	move_and_slide()
-	velocity = velocity
 
 
 ## Esta función ya no llama directamente a remove, sino que inhabilita las
@@ -118,7 +115,7 @@ func _remove() -> void:
 ## Wrapper sobre el llamado a animación para tener un solo punto de entrada controlable
 ## (en el caso de que necesitemos expandir la lógica o debuggear, por ejemplo)
 func _play_animation(animation: String) -> void:
-	if body_anim.frames.has_animation(animation):
+	if body_anim.sprite_frames != null and body_anim.sprite_frames.has_animation(animation):
 		body_anim.play(animation)
 
 

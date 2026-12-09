@@ -1,409 +1,386 @@
-[gd_scene load_steps=25 format=2]
+[gd_scene format=4 uid="uid://b1avikl8fshvv"]
 
-[ext_resource path="res://src/screens/MainMenu.gd" type="Script" id=1]
-[ext_resource path="res://assets/fonts/Default-Big.tres" type="FontFile" id=2]
-[ext_resource path="res://assets/fonts/Default-Medium.tres" type="FontFile" id=3]
-[ext_resource path="res://src/screens/LevelManager.tscn" type="PackedScene" id=4]
-[ext_resource path="res://src/game/environment/DefaultBackground.tscn" type="PackedScene" id=5]
-[ext_resource path="res://src/screens/components/MouseCamera.gd" type="Script" id=6]
-[ext_resource path="res://src/game/levels/tilesets/desert1.tres" type="TileSet" id=7]
-[ext_resource path="res://assets/textures/player/player_sheet.png" type="Texture2D" id=8]
-[ext_resource path="res://assets/textures/tileset/ruins/Dungeon Ruins Tileset Day.png" type="Texture2D" id=9]
-[ext_resource path="res://assets/textures/mouse/pointer.png" type="Texture2D" id=10]
-[ext_resource path="res://src/game/ui/OptionsMenu.tscn" type="PackedScene" id=11]
-[ext_resource path="res://assets/sound/bgm/Tracks/Ambience 2.ogg" type="AudioStream" id=12]
-[ext_resource path="res://assets/sound/bgm/Tracks/Fx 1.ogg" type="AudioStream" id=13]
+[ext_resource type="Script" uid="uid://dr10w05dwxk25" path="res://src/screens/MainMenu.gd" id="1"]
+[ext_resource type="FontFile" path="res://assets/fonts/Default-Big.tres" id="2"]
+[ext_resource type="FontFile" path="res://assets/fonts/Default-Medium.tres" id="3"]
+[ext_resource type="PackedScene" uid="uid://ba6uwpdy60qt7" path="res://src/screens/LevelManager.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://bqyr8idg6ryul" path="res://src/game/environment/DefaultBackground.tscn" id="5"]
+[ext_resource type="Script" uid="uid://co6h5wydaiixd" path="res://src/screens/components/MouseCamera.gd" id="6"]
+[ext_resource type="TileSet" uid="uid://dvewglkioxu04" path="res://src/game/levels/tilesets/tileset_desert1.tres" id="7"]
+[ext_resource type="Texture2D" uid="uid://dhtokuwmgphp" path="res://assets/textures/player/player_sheet.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://ctbw2hewfmv5n" path="res://assets/textures/tileset/ruins/Dungeon Ruins Tileset Day.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://cnb73q0156ujd" path="res://assets/textures/mouse/pointer.png" id="10"]
+[ext_resource type="Script" uid="uid://dkvs1wsa1kgy5" path="res://src/screens/options_menu.gd" id="11_a078r"]
+[ext_resource type="PackedScene" uid="uid://cg28tsh130r5e" path="res://src/screens/components/ActionInput.tscn" id="12_t4mfc"]
+[ext_resource type="AudioStream" uid="uid://c772st76abwhx" path="res://assets/sound/bgm/Tracks/Ambience 1.ogg" id="13_pxlw4"]
 
-[sub_resource type="AtlasTexture" id=2]
-atlas = ExtResource( 8 )
-region = Rect2( 0, 0, 288, 160 )
+[sub_resource type="AtlasTexture" id="2"]
+atlas = ExtResource("8")
+region = Rect2(0, 0, 288, 160)
 
-[sub_resource type="Animation" id=6]
+[sub_resource type="Animation" id="6"]
 length = 0.001
 
-[sub_resource type="Animation" id=7]
+[sub_resource type="Animation" id="7"]
 resource_name = "idle"
 length = 0.9
-loop = true
+loop_mode = 1
 step = 0.15
 tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
 tracks/0/path = NodePath("Body:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
-tracks/0/imported = false
-tracks/0/enabled = true
 tracks/0/keys = {
-"times": PackedFloat32Array( 0, 0.15, 0.3, 0.45, 0.6, 0.75 ),
-"transitions": PackedFloat32Array( 1, 1, 1, 1, 1, 1 ),
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [ 0, 1, 2, 3, 4, 5 ]
+"values": [0, 1, 2, 3, 4, 5]
 }
 
-[sub_resource type="StyleBoxTexture" id=8]
-texture = ExtResource( 9 )
-region_rect = Rect2( 16, 16, 48, 48 )
-offset_left = 10.0
-offset_right = 10.281
-offset_top = 10.0
-offset_bottom = 10.0
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xif3j"]
+_data = {
+&"RESET": SubResource("6"),
+&"idle": SubResource("7")
+}
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tkluq"]
+texture = ExtResource("9")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
 expand_margin_left = 5.0
-expand_margin_right = 5.0
 expand_margin_top = 5.0
+expand_margin_right = 5.0
 expand_margin_bottom = 5.0
+region_rect = Rect2(16, 16, 48, 48)
 
-[sub_resource type="Animation" id=14]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/path = NodePath("BGM:volume_db")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/keys = {
-"times": PackedFloat32Array( 0 ),
-"transitions": PackedFloat32Array( 1 ),
-"update": 0,
-"values": [ 0.0 ]
-}
-tracks/1/type = "value"
-tracks/1/path = NodePath("StartLayer:playing")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/keys = {
-"times": PackedFloat32Array( 0 ),
-"transitions": PackedFloat32Array( 1 ),
-"update": 0,
-"values": [ false ]
-}
-tracks/2/type = "value"
-tracks/2/path = NodePath("CanvasLayer/FadeRect:color")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/keys = {
-"times": PackedFloat32Array( 0 ),
-"transitions": PackedFloat32Array( 1 ),
-"update": 0,
-"values": [ Color( 0, 0, 0, 0 ) ]
-}
-tracks/3/type = "value"
-tracks/3/path = NodePath("CanvasLayer/FadeRect:visible")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/keys = {
-"times": PackedFloat32Array( 0 ),
-"transitions": PackedFloat32Array( 1 ),
-"update": 1,
-"values": [ false ]
-}
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a078r"]
 
-[sub_resource type="Animation" id=13]
-resource_name = "start"
-length = 6.0
-tracks/0/type = "value"
-tracks/0/path = NodePath("BGM:volume_db")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/keys = {
-"times": PackedFloat32Array( 0, 5 ),
-"transitions": PackedFloat32Array( 5, 1 ),
-"update": 0,
-"values": [ 0.0, -80.0 ]
-}
-tracks/1/type = "value"
-tracks/1/path = NodePath("StartLayer:playing")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/keys = {
-"times": PackedFloat32Array( 0 ),
-"transitions": PackedFloat32Array( 1 ),
-"update": 1,
-"values": [ true ]
-}
-tracks/2/type = "method"
-tracks/2/path = NodePath(".")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/keys = {
-"times": PackedFloat32Array( 6 ),
-"transitions": PackedFloat32Array( 1 ),
-"values": [ {
-"args": [  ],
-"method": "_transition_start"
-} ]
-}
-tracks/3/type = "value"
-tracks/3/path = NodePath("CanvasLayer/FadeRect:color")
-tracks/3/interp = 2
-tracks/3/loop_wrap = true
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/keys = {
-"times": PackedFloat32Array( 0, 3, 5 ),
-"transitions": PackedFloat32Array( 1, 1, 1 ),
-"update": 0,
-"values": [ Color( 0, 0, 0, 0 ), Color( 0, 0, 0, 0 ), Color( 0, 0, 0, 1 ) ]
-}
-tracks/4/type = "value"
-tracks/4/path = NodePath("CanvasLayer/FadeRect:visible")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/keys = {
-"times": PackedFloat32Array( 0 ),
-"transitions": PackedFloat32Array( 1 ),
-"update": 1,
-"values": [ true ]
-}
+[sub_resource type="LabelSettings" id="LabelSettings_t4mfc"]
+font = ExtResource("2")
+font_color = Color(1, 0.77254903, 0, 1)
 
-[sub_resource type="StyleBoxFlat" id=9]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xif3j"]
 content_margin_left = 5.0
-content_margin_right = 5.0
 content_margin_top = 3.0
+content_margin_right = 5.0
 content_margin_bottom = 3.0
-bg_color = Color( 0, 0.298667, 0.64, 0.439216 )
+bg_color = Color(0, 0.29803923, 0.6392157, 0.2509804)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color( 0.290196, 0.290196, 0.290196, 1 )
+border_color = Color(0.2901961, 0.2901961, 0.2901961, 1)
 
-[sub_resource type="StyleBoxFlat" id=10]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5a1cm"]
 content_margin_left = 5.0
-content_margin_right = 5.0
 content_margin_top = 3.0
+content_margin_right = 5.0
 content_margin_bottom = 3.0
-bg_color = Color( 0, 0.298039, 0.639216, 0.623529 )
+bg_color = Color(0, 0.29803923, 0.6392157, 0.62352943)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color( 0.290196, 0.290196, 0.290196, 1 )
+border_color = Color(0.2901961, 0.2901961, 0.2901961, 1)
 
-[sub_resource type="StyleBoxFlat" id=11]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tkec7"]
 content_margin_left = 5.0
-content_margin_right = 5.0
 content_margin_top = 3.0
+content_margin_right = 5.0
 content_margin_bottom = 3.0
-bg_color = Color( 0.588235, 0.639216, 0, 0.4 )
+bg_color = Color(0, 0.29803923, 0.6392157, 0.4392157)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color( 0.290196, 0.290196, 0.290196, 1 )
+border_color = Color(0.2901961, 0.2901961, 0.2901961, 1)
 
-[sub_resource type="StyleBoxFlat" id=12]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tkluq"]
 content_margin_left = 5.0
-content_margin_right = 5.0
 content_margin_top = 3.0
+content_margin_right = 5.0
 content_margin_bottom = 3.0
-bg_color = Color( 0, 0, 0, 0.25098 )
+bg_color = Color(0, 0, 0, 0.2509804)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color( 0.290196, 0.290196, 0.290196, 1 )
+border_color = Color(0.2901961, 0.2901961, 0.2901961, 1)
 
-[sub_resource type="StyleBoxFlat" id=1]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a078r"]
 content_margin_left = 5.0
-content_margin_right = 5.0
 content_margin_top = 3.0
+content_margin_right = 5.0
 content_margin_bottom = 3.0
-bg_color = Color( 0, 0.298039, 0.639216, 0.25098 )
+bg_color = Color(0.5882353, 0.6392157, 0, 0.4)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color( 0.290196, 0.290196, 0.290196, 1 )
+border_color = Color(0.2901961, 0.2901961, 0.2901961, 1)
 
-[node name="MainMenu" type="Node"]
-script = ExtResource( 1 )
-level_manager_scene = ExtResource( 4 )
-mouse_cursor = ExtResource( 10 )
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t4mfc"]
+bg_color = Color(0.56341887, 0.28164095, 0.11649906, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.9405073, 0.6767296, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_size = 3
 
-[node name="DefaultBackground" parent="." instance=ExtResource( 5 )]
+[node name="MainMenu" type="Node" unique_id=374500960]
+script = ExtResource("1")
+level_manager_scene = ExtResource("4")
+mouse_cursor = ExtResource("10")
 
-[node name="Sprite2D" parent="DefaultBackground/MoonLayer" index="0"]
-position = Vector2( 90, -53 )
+[node name="DefaultBackground" parent="." unique_id=1560878375 instance=ExtResource("5")]
 
-[node name="Sprite2D" parent="DefaultBackground/CloudsLayer1" index="0"]
-position = Vector2( 473, -60 )
-
-[node name="Sprite2" parent="DefaultBackground/CloudsLayer1" index="1"]
-position = Vector2( 69, -38 )
-
-[node name="Sprite3" parent="DefaultBackground/CloudsLayer1" index="2"]
-position = Vector2( 276, -65 )
-
-[node name="MountainsLayer" parent="DefaultBackground" index="5"]
-motion_scale = Vector2( 0.005, 0 )
-
-[node name="Sprite2D" parent="DefaultBackground/MountainsLayer" index="0"]
-position = Vector2( 63, 21 )
-
-[node name="Sprite2" parent="DefaultBackground/MountainsLayer" index="1"]
-position = Vector2( 147, 22 )
-
-[node name="Sprite3" parent="DefaultBackground/MountainsLayer" index="2"]
-position = Vector2( 245, 24 )
-
-[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=1768686462]
 scroll_ignore_camera_zoom = true
 
-[node name="CharacterLayer" type="ParallaxLayer" parent="ParallaxBackground"]
-motion_scale = Vector2( 0.05, 0 )
+[node name="CharacterLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=662552293]
+motion_scale = Vector2(0.05, 0)
 
-[node name="BackTilemap" type="TileMap" parent="ParallaxBackground/CharacterLayer"]
-modulate = Color( 0.67451, 0.67451, 0.67451, 1 )
-tile_set = ExtResource( 7 )
-cell_size = Vector2( 16, 16 )
-format = 1
-tile_data = PackedInt32Array( -393227, 1, 196609, -393226, 1, 3, -393225, 1, 3, -393224, 1, 3, -393223, 1, 3, -393222, 1, 3, -393221, 1, 3, -393220, 1, 3, -393219, 1, 3, -393218, 1, 3, -393217, 1, 3, -458752, 1, 3, -458751, 1, 3, -458750, 1, 3, -458749, 1, 3, -458748, 1, 3, -458747, 1, 3, -458746, 1, 3, -458745, 1, 3, -458744, 1, 3, -458743, 1, 3, -458742, 1, 0, -327691, 1, 1, -327690, 1, 65538, -327689, 1, 65538, -327688, 1, 65538, -327687, 1, 65538, -327686, 1, 65538, -327685, 1, 65538, -327684, 1, 65538, -327683, 1, 65538, -327682, 1, 65538, -327681, 1, 65538, -393216, 1, 65538, -393215, 1, 65538, -393214, 1, 65538, -393213, 1, 65538, -393212, 1, 65538, -393211, 1, 65538, -393210, 1, 65538, -393209, 1, 65538, -393208, 1, 65538, -393207, 1, 65538, -393206, 1, 131075, -262155, 1, 1, -262154, 1, 65538, -262153, 1, 65538, -262152, 1, 65538, -262151, 1, 65538, -262150, 1, 65538, -262149, 1, 65538, -262148, 1, 65538, -262147, 1, 65538, -262146, 1, 65538, -262145, 1, 65538, -327680, 1, 65538, -327679, 1, 65538, -327678, 1, 65538, -327677, 1, 65538, -327676, 1, 65538, -327675, 1, 65538, -327674, 1, 65538, -327673, 1, 65538, -327672, 1, 65538, -327671, 1, 65538, -327670, 1, 131075, -196619, 1, 1, -196618, 1, 65538, -196617, 1, 65538, -196616, 1, 65538, -196615, 1, 65538, -196614, 1, 65538, -196613, 1, 65538, -196612, 1, 65538, -196611, 1, 65538, -196610, 1, 65538, -196609, 1, 65538, -262144, 1, 65538, -262143, 1, 65538, -262142, 1, 65538, -262141, 1, 65538, -262140, 1, 65538, -262139, 1, 65538, -262138, 1, 65538, -262137, 1, 65538, -262136, 1, 65538, -262135, 1, 65538, -262134, 1, 131075, -131083, 1, 1, -131082, 1, 65538, -131081, 1, 65538, -131080, 1, 65538, -131079, 1, 65538, -131078, 1, 65538, -131077, 44, 0, -131075, 44, 0, -131073, 44, 0, -196607, 44, 0, -196605, 1, 65538, -196604, 1, 65538, -196603, 1, 65538, -196602, 1, 65538, -196601, 1, 65538, -196600, 1, 65538, -196599, 1, 65538, -196598, 1, 131075, -65547, 1, 1, -65546, 1, 65538, -65545, 1, 65538, -65544, 46, 0, -65543, 1, 131073, -65542, 46, 0, -131069, 46, 0, -131068, 2, 131073, -131067, 46, 0, -131066, 1, 65538, -131065, 1, 65538, -131064, 1, 65538, -131063, 1, 65538, -131062, 1, 131075, -11, 1, 1, -10, 1, 65538, -9, 1, 65538, -5, 44, 0, -3, 44, 0, -1, 44, 0, -65535, 44, 0, -65530, 1, 65538, -65529, 1, 65538, -65528, 1, 65538, -65527, 1, 65538, -65526, 1, 131075, 65525, 1, 1, 65526, 1, 65538, 65527, 1, 65538, 65529, 2, 3, 4, 2, 3, 6, 1, 65538, 7, 2, 65539, 8, 2, 131074, 9, 1, 65538, 10, 1, 131075, 131061, 1, 1, 131062, 1, 65538, 131063, 1, 65538, 131064, 1, 65538, 131065, 1, 65538, 131066, 1, 65538, 131067, 44, 0, 131069, 44, 0, 131071, 44, 0, 65537, 44, 0, 65539, 1, 65538, 65540, 1, 65538, 65541, 1, 65538, 65542, 1, 65538, 65543, 2, 2, 65544, 2, 65537, 65545, 1, 65538, 65546, 1, 131075, 196597, 1, 1, 196598, 1, 65538, 196599, 1, 65538, 196600, 1, 65538, 196601, 46, 0, 196602, 1, 65538, 131075, 1, 65538, 131076, 1, 65538, 131077, 32, 0, 131078, 1, 131072, 131079, 1, 131074, 131080, 1, 65538, 131081, 1, 65538, 131082, 1, 131075, 262133, 1, 1, 262134, 1, 65538, 262135, 1, 65538, 262136, 1, 65538, 262137, 1, 65538, 262138, 1, 65538, 262139, 44, 0, 262141, 44, 0, 262143, 44, 0, 196609, 44, 0, 196611, 1, 65538, 196612, 1, 65538, 196613, 1, 131075, 196614, 31, 0, 196615, 1, 1, 196616, 1, 65538, 196617, 1, 65538, 196618, 1, 131075, 327669, 1, 1, 327670, 1, 65538, 327671, 1, 65538, 327672, 1, 65538, 327673, 1, 65538, 327674, 1, 65538, 327677, 1, 65538, 327678, 1, 65538, 327679, 1, 65538, 262144, 1, 65538, 262145, 1, 65538, 262146, 1, 65538, 262147, 1, 65538, 262148, 1, 65538, 262149, 1, 2, 262150, 1, 3, 262151, 1, 65537, 262152, 1, 65538, 262153, 1, 65538, 262154, 1, 131075, 393205, 1, 131072, 393206, 1, 131073, 393207, 1, 131073, 393208, 1, 131073, 393209, 1, 131073, 393210, 1, 131073, 393211, 1, 131073, 393212, 1, 131073, 393213, 1, 131073, 393214, 1, 131073, 393215, 1, 131073, 327680, 1, 131074, 327681, 1, 65539, 327682, 1, 131073, 327683, 1, 131073, 327684, 1, 131073, 327685, 1, 131073, 327686, 1, 131073, 327687, 1, 131073, 327688, 1, 131073, 327689, 1, 131073, 327690, 1, 196611, 393216, 1, 1, 393217, 1, 131075, 458752, 1, 131072, 458753, 1, 196611 )
+[node name="BackTilemap" type="TileMapLayer" parent="ParallaxBackground/CharacterLayer" unique_id=561787681]
+modulate = Color(0.6745098, 0.6745098, 0.6745098, 1)
+tile_map_data = PackedByteArray("AAD5/wIAAAACAAEAAAD5/wMAAAACAAEAAAD5/wQAAAACAAEAAAD5/wUAAAACAAEAAAD5/wYAAAACAAEAAAD5/wcAAAACAAEAAAD5/wgAAAACAAEAAAD5/wkAAAACAAEAAAD6/wIAAAACAAEAAAD6/wMAAAACAAEAAAD6/wQAAAACAAEAAAD6/wUAAAACAAEAAAD6/wYAAAACAAEAAAD6/wcAAAACAAEAAAD6/wgAAAACAAEAAAD6/wkAAAACAAEAAAD7/wIAAAACAAEAAAD7/wMAAAACAAEAAAD7/wQAAAACAAEAAAD7/wUAAAACAAEAAAD7/wYAAAACAAEAAAD7/wcAAAACAAEAAAD7/wgAAAACAAEAAAD7/wkAAAACAAEAAAAAAAIAAAACAAEAAAAAAAMAAAACAAEAAAAAAAQAAwAFAAUAAAAAAAYAAAACAAEAAAAAAAcAAAACAAEAAAAAAAgAAAACAAEAAAAAAAkAAAACAAEAAAABAAIAAAACAAEAAAABAAYAAAACAAEAAAABAAcAAAACAAEAAAABAAgAAAACAAEAAAABAAkAAAACAAEAAAACAAIAAAACAAEAAAACAAYAAAACAAEAAAACAAcAAAACAAEAAAACAAgAAAACAAEAAAACAAkAAAACAAEAAAADAAkAAAACAAEAAAAEAAkAAAACAAEAAAAFAAkAAAACAAEAAAAGAAkAAAACAAEAAAAHAAkAAAACAAEAAAAIAAkAAAACAAEAAAAJAAkAAAACAAEAAAAKAAkAAAACAAEAAAALAAkAAAACAAEAAAAMAAkAAAACAAEAAAAVAAIAAAACAAEAAAAVAAMAAAACAAEAAAAVAAQAAAACAAEAAAAVAAUAAAACAAEAAAAVAAYAAAACAAEAAAAVAAcAAAACAAEAAAAVAAgAAAACAAEAAAAVAAkAAAACAAEAAAACAAQAAwAFAAUAAAABAAUAAAAHAAAAAAABAAMAAAABAAIAAAADAAIAAwAJAAQAAAADAAQAAwAJAAQAAAADAAYAAwAJAAQAAAADAAgAAwAJAAQAAAAFAAIAAwAJAAQAAAAFAAQAAwAJAAQAAAAFAAYAAwAJAAQAAAAFAAgAAwAJAAQAAAAHAAgAAwAJAAQAAAAHAAYAAwAJAAQAAAAHAAQAAwAJAAQAAAAHAAIAAwAJAAQAAAAJAAIAAwAJAAQAAAAJAAQAAwAJAAQAAAAJAAYAAwAJAAQAAAAJAAgAAwAJAAQAAAD+/wgAAwAJAAQAAAD+/wYAAwAJAAQAAAD+/wQAAwAJAAQAAAD+/wIAAwAJAAQAAAD8/wIAAwAJAAQAAAD8/wQAAwAJAAQAAAD8/wYAAwAJAAQAAAANAAIAAAACAAEAAAANAAYAAAACAAEAAAANAAcAAQACABoAAAANAAkAAAACAAEAAAAOAAIAAAACAAEAAAAOAAkAAAACAAEAAAAPAAIAAAACAAEAAAAPAAkAAAACAAEAAAAQAAIAAAACAAEAAAAQAAMAAAACAAEAAAAQAAQAAAACAAEAAAAQAAUAAAAGAAIAAAAQAAkAAAACAAEAAAARAAIAAAACAAEAAAARAAMAAAACAAEAAAARAAQAAAACAAEAAAARAAUAAAACAAEAAAARAAkAAAACAAEAAAASAAIAAAACAAEAAAASAAMAAAACAAEAAAASAAQAAAACAAEAAAASAAUAAAACAAEAAAASAAYAAAACAAEAAAASAAcAAAACAAEAAAASAAgAAAACAAEAAAASAAkAAAACAAEAAAATAAIAAAACAAEAAAATAAMAAAACAAEAAAATAAQAAAACAAEAAAATAAUAAAACAAEAAAATAAYAAAACAAEAAAATAAcAAAACAAEAAAATAAgAAAACAAEAAAATAAkAAAACAAEAAAAUAAIAAAACAAEAAAAUAAMAAAACAAEAAAAUAAQAAAACAAEAAAAUAAUAAAACAAEAAAAUAAYAAAACAAEAAAAUAAcAAAACAAEAAAAUAAgAAAACAAEAAAAUAAkAAAACAAEAAAD8/wgAAwAJAAQAAAANAAQAAwAFAAUAAAAOAAgAAwAIAA4AAAARAAgAAAACAAEAAAARAAcAAAACAAEAAAAPAAcAAAAGAAIAAAAQAAcAAAACAAEAAAAOAAcAAAAAAAIAAAAOAAYAAAACAAEAAAAPAAYAAAAGAAAAAAAQAAYAAAAFAAEAAAARAAYAAAACAAEAAAALAAQAAwAFAAUAAAAMAAMAAAAFAAIAAAAMAAUAAAAHAAAAAAAPAAgAAAABAAAAAAAQAAgAAAACAAEAAAAOAAMAAAACAAEAAAAPAAMAAAACAAEAAAAPAAQAAAACAAEAAAAPAAUAAAAHAAEAAAAOAAUAAAACAAEAAAAOAAQAAAACAAEAAAALAAYAAAACAAEAAAAMAAYAAAACAAEAAAAMAAcAAAACAAEAAAAMAAgAAAACAAEAAAALAAgAAAACAAEAAAALAAcAAAACAAEAAAAMAAIAAAACAAEAAAALAAIAAAACAAEAAAA=")
+tile_set = ExtResource("7")
 
-[node name="Ground" type="TileMap" parent="ParallaxBackground/CharacterLayer"]
-position = Vector2( 0, -6 )
-tile_set = ExtResource( 7 )
-cell_size = Vector2( 16, 16 )
-format = 1
-tile_data = PackedInt32Array( -131080, 15, 0, -131079, 17, 0, -131073, 18, 0, -65544, 26, 0, 327669, 0, 196613, 327670, 0, 7, 327671, 0, 7, 327672, 0, 3, 327673, 0, 3, 327674, 0, 3, 327675, 0, 3, 327676, 0, 3, 327677, 0, 3, 327678, 0, 3, 327679, 0, 3, 262144, 0, 3, 262145, 0, 3, 262146, 0, 7, 262147, 0, 3, 262148, 0, 3, 262149, 0, 7, 262150, 0, 3, 262151, 0, 7, 262152, 0, 7, 262153, 0, 0, 393205, 0, 1, 393206, 0, 65538, 393207, 0, 65538, 393208, 0, 65538, 393209, 0, 65538, 393210, 0, 65538, 393211, 0, 65538, 393212, 0, 65538, 393213, 0, 65538, 393214, 0, 65538, 393215, 0, 65538, 327680, 0, 65538, 327681, 0, 65538, 327682, 0, 65538, 327683, 0, 65538, 327684, 0, 65538, 327685, 0, 65538, 327686, 0, 65538, 327687, 0, 65538, 327688, 0, 65538, 327689, 0, 131079, 458741, 0, 5, 458742, 0, 65538, 458743, 0, 65538, 458744, 0, 65538, 458745, 0, 65538, 458746, 0, 65538, 458747, 0, 65538, 458748, 0, 65538, 458749, 0, 65538, 458750, 0, 65538, 458751, 0, 65538, 393216, 0, 65538, 393217, 0, 65538, 393218, 0, 65538, 393219, 0, 65538, 393220, 0, 65538, 393221, 0, 65538, 393222, 0, 65538, 393223, 0, 65538, 393224, 0, 65538, 393225, 0, 131075, 524277, 0, 1, 524278, 0, 65538, 524279, 0, 65538, 524280, 0, 65538, 524281, 0, 65538, 524282, 0, 65538, 524283, 0, 65538, 524284, 0, 65538, 524285, 0, 65538, 524286, 0, 65538, 524287, 0, 65538, 458752, 0, 65538, 458753, 0, 65538, 458754, 0, 65538, 458755, 0, 65538, 458756, 0, 65538, 458757, 0, 65538, 458758, 0, 65538, 458759, 0, 65538, 458760, 0, 65538, 458761, 0, 131075, 589813, 0, 5, 589814, 0, 65538, 589815, 0, 65538, 589816, 0, 65538, 589817, 0, 65538, 589818, 0, 65538, 589819, 0, 65538, 589820, 0, 65538, 589821, 0, 65538, 589822, 0, 65538, 589823, 0, 65538, 524288, 0, 65538, 524289, 0, 65538, 524290, 0, 65538, 524291, 0, 65538, 524292, 0, 65538, 524293, 0, 65538, 524294, 0, 65538, 524295, 0, 65538, 524296, 0, 65538, 524297, 0, 131079, 655349, 0, 131072, 655350, 0, 131073, 655351, 0, 131073, 655352, 0, 131077, 655353, 0, 131073, 655354, 0, 131077, 655355, 0, 131077, 655356, 0, 131073, 655357, 0, 131077, 655358, 0, 131077, 655359, 0, 131073, 589824, 0, 131077, 589825, 0, 131073, 589826, 0, 131077, 589827, 0, 131077, 589828, 0, 131073, 589829, 0, 131073, 589830, 0, 131073, 589831, 0, 131073, 589832, 0, 131077, 589833, 0, 196615 )
+[node name="Ground" type="TileMapLayer" parent="ParallaxBackground/CharacterLayer" unique_id=1528776205]
+position = Vector2(0, -6)
+tile_map_data = PackedByteArray("AAAAAAoAMQACAAEAAAD//woAMQACAAEAAAD+/woAMQACAAEAAAD9/woAMQACAAEAAAD8/woAMQACAAEAAAD7/woAMQACAAEAAAD6/woAMQACAAEAAAD5/woAMQACAAEAAAD4/woAMQAFAAAAAAD5/wsAMQABAAIAAAD4/wsAMQAAAAIAAAD4/wkAMQABAAMAAAD5/wkAMQAHAAAAAAD6/wsAMQABAAIAAAD6/wkAMQADAAAAAAD7/wsAMQAFAAIAAAD7/wkAMQAHAAAAAAD8/wsAMQAFAAIAAAD8/wkAMQAHAAAAAAD9/wsAMQABAAIAAAD9/wkAMQADAAAAAAD+/wsAMQAFAAIAAAD+/wkAMQADAAAAAAD//wsAMQABAAIAAAD//wkAMQAHAAAAAAAAAAsAMQAFAAIAAAAAAAkAMQADAAAAAAAWAAoAMQADAAIAAAAVAAoAMQACAAEAAAAUAAoAMQACAAEAAAATAAoAMQACAAEAAAASAAoAMQACAAEAAAARAAoAMQACAAEAAAAQAAoAMQACAAEAAAAPAAoAMQACAAEAAAAOAAoAMQACAAEAAAANAAoAMQACAAEAAAAMAAoAMQACAAEAAAALAAoAMQACAAEAAAAKAAoAMQACAAEAAAAJAAoAMQACAAEAAAAIAAoAMQACAAEAAAAHAAoAMQACAAEAAAAGAAoAMQACAAEAAAAFAAoAMQACAAEAAAAEAAoAMQACAAEAAAADAAoAMQACAAEAAAACAAoAMQACAAEAAAABAAoAMQACAAEAAAABAAsAMQABAAIAAAABAAkAMQADAAAAAAACAAsAMQABAAIAAAACAAkAMQADAAAAAAADAAsAMQABAAIAAAADAAkAMQADAAAAAAAEAAsAMQABAAIAAAAEAAkAMQADAAAAAAAFAAsAMQABAAIAAAAGAAsAMQABAAIAAAAGAAkAMQADAAAAAAAHAAsAMQAFAAIAAAAHAAkAMQADAAAAAAAIAAsAMQAFAAIAAAAIAAkAMQADAAAAAAAJAAsAMQAFAAIAAAAJAAkAMQADAAAAAAAKAAsAMQAFAAIAAAAKAAkAMQAHAAAAAAALAAsAMQAFAAIAAAALAAkAMQADAAAAAAAMAAsAMQAFAAIAAAAMAAkAMQADAAAAAAANAAsAMQABAAIAAAANAAkAMQAHAAAAAAAOAAsAMQABAAIAAAAOAAkAMQADAAAAAAAPAAsAMQABAAIAAAAPAAkAMQADAAAAAAAQAAsAMQABAAIAAAAQAAkAMQAHAAAAAAARAAsAMQABAAIAAAARAAkAMQAHAAAAAAASAAsAMQAFAAIAAAASAAkAMQADAAAAAAATAAsAMQABAAIAAAATAAkAMQADAAAAAAAUAAsAMQABAAIAAAAUAAkAMQAHAAAAAAAVAAsAMQAFAAIAAAAVAAkAMQADAAAAAAAWAAsAMQADAAMAAAAWAAkAMQAAAAAAAAAFAAkAMQADAAAAAAABAAMAAwAXAAAAAAACAAMAAwAKAAwAAAAHAAMAAwAXAAAAAAA=")
+tile_set = ExtResource("7")
 
-[node name="Environment" type="TileMap" parent="ParallaxBackground/CharacterLayer"]
-tile_set = ExtResource( 7 )
-cell_size = Vector2( 16, 16 )
-format = 1
-tile_data = PackedInt32Array( -327691, 0, 196609, -327690, 0, 7, -327689, 0, 7, -327688, 0, 3, -327687, 0, 3, -327686, 0, 3, -327685, 0, 3, -327684, 0, 7, -327683, 0, 7, -327682, 0, 7, -327681, 0, 3, -393216, 0, 3, -393215, 0, 7, -393214, 0, 3, -393213, 0, 3, -393212, 0, 3, -393211, 0, 3, -393210, 0, 7, -393209, 0, 3, -393208, 0, 7, -393207, 0, 7, -393206, 0, 4, -262155, 0, 1, -262154, 0, 65538, -262153, 0, 65538, -262152, 0, 65538, -262151, 0, 65538, -262150, 0, 65538, -262149, 0, 65538, -262148, 0, 65538, -262147, 0, 65538, -262146, 0, 65538, -262145, 0, 65538, -327680, 0, 65538, -327679, 0, 65538, -327678, 0, 65538, -327677, 0, 65538, -327676, 0, 65538, -327675, 0, 65538, -327674, 0, 65538, -327673, 0, 65538, -327672, 0, 65538, -327671, 0, 65538, -327670, 0, 131075, -196619, 0, 5, -196618, 0, 65538, -196617, 0, 65538, -196616, 0, 65538, -196615, 0, 65538, -196614, 0, 65538, -196613, 0, 65538, -196612, 0, 65538, -196611, 0, 65538, -196610, 0, 65538, -196609, 0, 65538, -262144, 0, 65538, -262143, 0, 65538, -262142, 0, 65538, -262141, 0, 65538, -262140, 0, 65538, -262139, 0, 65538, -262138, 0, 65538, -262137, 0, 65538, -262136, 0, 65538, -262135, 0, 65538, -262134, 0, 131079, -131083, 0, 131076, -131082, 0, 131073, -131081, 0, 131073, -131080, 0, 131077, -131079, 0, 131073, -131078, 0, 131073, -131077, 0, 131077, -131076, 0, 131078, -131075, 0, 65538, -131074, 0, 65539, -131073, 0, 131073, -196608, 0, 131073, -196607, 0, 131077, -196606, 0, 131077, -196605, 0, 131073, -196604, 0, 131073, -196603, 0, 131073, -196602, 0, 131073, -196601, 0, 131077, -196600, 0, 131077, -196599, 0, 131077, -196598, 0, 196611, -65540, 37, 0, 131064, 39, 0, 131066, 18, 0, 65543, 9, 0, 131076, 8, 0, 262143, 45, 0, 196613, 29, 0, 196615, 34, 0 )
+[node name="Environment" type="TileMapLayer" parent="ParallaxBackground/CharacterLayer" unique_id=1900848746]
+tile_map_data = PackedByteArray("AAAFAAgAAwAYAAAAAAABAAcAAwAFAAEAAAACAAcAAwAXAAAAAAAAAAMAAwAUAAAAAAAGAAIAMQADAAEAAAAHAAIAMQAFAAIAAAAGAAMAMQAHAAMAAAAFAAMAMQABAAIAAAAFAAIAMQACAAEAAAAFAAEAMQACAAEAAAAGAAEAMQACAAEAAAAHAAEAMQACAAEAAAAEAAIAMQAGAAIAAAADAAIAMQAFAAIAAAADAAEAMQACAAEAAAAEAAEAMQACAAEAAAAEAAMAMQAAAAIAAAACAAEAMQACAAEAAAACAAIAMQAFAAIAAAACAAAAMQACAAEAAAADAAAAMQACAAEAAAAEAAAAMQACAAEAAAAVAAEAMQADAAEAAAAVAAAAMQACAAEAAAAVAP//MQACAAAAAAAUAAEAMQACAAEAAAAUAAAAMQACAAEAAAAUAP//MQACAAEAAAATAAEAMQACAAEAAAATAAAAMQACAAEAAAATAP//MQACAAEAAAASAAEAMQACAAEAAAASAAAAMQACAAEAAAASAP//MQACAAEAAAARAAEAMQACAAEAAAARAAAAMQACAAEAAAARAP//MQACAAEAAAAQAAEAMQACAAEAAAAQAAAAMQACAAEAAAAQAP//MQACAAEAAAAPAAEAMQACAAEAAAAPAAAAMQACAAEAAAAPAP//MQACAAEAAAAOAAEAMQACAAEAAAAOAAAAMQACAAEAAAAOAP//MQACAAEAAAANAAEAMQACAAEAAAANAAAAMQACAAEAAAANAP//MQACAAEAAAAMAAEAMQACAAEAAAAMAAAAMQACAAEAAAAMAP//MQACAAEAAAALAAEAMQACAAEAAAALAAAAMQACAAEAAAALAP//MQACAAEAAAAKAAEAMQACAAEAAAAKAAAAMQACAAEAAAAKAP//MQACAAEAAAAJAAEAMQACAAEAAAAJAAAAMQACAAEAAAAJAP//MQACAAEAAAAIAAEAMQACAAEAAAAIAAAAMQACAAEAAAAIAP//MQACAAEAAAAHAAAAMQACAAEAAAAHAP//MQACAAEAAAAGAAAAMQACAAEAAAAGAP//MQACAAEAAAAFAAAAMQACAAEAAAAFAP//MQACAAEAAAAEAP//MQACAAEAAAADAP//MQACAAEAAAACAP//MQACAAEAAAABAAEAMQACAAEAAAABAAAAMQACAAEAAAABAP//MQACAAEAAAAAAAEAMQACAAEAAAAAAAAAMQACAAEAAAAAAP//MQACAAEAAAD//wEAMQACAAEAAAD//wAAMQACAAEAAAD/////MQACAAEAAAD+/wEAMQACAAEAAAD+/wAAMQACAAEAAAD+////MQACAAEAAAD9/wEAMQACAAEAAAD9/wAAMQACAAEAAAD9////MQACAAEAAAD8/wEAMQACAAEAAAD8/wAAMQACAAEAAAD8////MQACAAEAAAD7/wEAMQACAAEAAAD7/wAAMQACAAEAAAD7////MQACAAEAAAD6/wEAMQACAAEAAAD6/wAAMQACAAEAAAD6////MQACAAEAAAD5/wEAMQACAAIAAAD5/wAAMQACAAEAAAD5////MQAFAAEAAAD4/wAAMQAFAAAAAAD4////MQABAAMAAAD5//7/MQAFAAMAAAD6//7/MQAHAAAAAAD4/wEAMQAAAAIAAAD6/wIAMQABAAIAAAD5/wIAMQAAAAIAAAD7//7/MQAHAAAAAAD7/wIAMQAFAAIAAAD8//7/MQAHAAAAAAD8/wIAMQABAAIAAAD9//7/MQADAAAAAAD9/wIAMQAFAAIAAAD+//7/MQAHAAAAAAD+/wIAMQAFAAIAAAD///7/MQAHAAAAAAD//wIAMQAFAAIAAAAAAP7/MQADAAAAAAAAAAIAMQAFAAIAAAABAP7/MQADAAAAAAABAAIAMQAFAAIAAAACAP7/MQADAAAAAAADAP7/MQADAAAAAAAEAP7/MQAHAAAAAAAFAP7/MQADAAAAAAAGAP7/MQAHAAAAAAAHAP7/MQADAAAAAAAIAP7/MQADAAAAAAAIAAIAMQABAAIAAAAJAP7/MQADAAAAAAAJAAIAMQAFAAIAAAAKAP7/MQAHAAAAAAAKAAIAMQAFAAIAAAALAP7/MQADAAAAAAALAAIAMQAFAAIAAAAMAP7/MQADAAAAAAAMAAIAMQAFAAIAAAANAP7/MQAHAAAAAAANAAIAMQABAAIAAAAOAP7/MQAHAAAAAAAOAAIAMQAFAAIAAAAPAP7/MQAHAAAAAAAPAAIAMQAFAAIAAAAQAP7/MQAHAAAAAAAQAAIAMQAFAAIAAAARAP7/MQAHAAAAAAARAAIAMQAFAAIAAAASAP7/MQAHAAAAAAASAAIAMQABAAIAAAATAP7/MQAHAAAAAAATAAIAMQAFAAIAAAAUAP7/MQADAAAAAAAUAAIAMQAFAAIAAAAVAP7/MQAAAAAAAAAVAAIAMQADAAMAAAAWAP//MQAAAAAAAAAWAAAAMQAHAAIAAAAWAAEAMQAHAAMAAAAIAAgAAwABAAcAAAANAAgAAwAIAAkAAAAPAAgAAwAKAAgAAAA=")
+tile_set = ExtResource("7")
 
-[node name="Body" type="Sprite2D" parent="ParallaxBackground/CharacterLayer"]
+[node name="Body" type="Sprite2D" parent="ParallaxBackground/CharacterLayer" unique_id=1603892509]
 unique_name_in_owner = true
-position = Vector2( 12, 37 )
-texture = SubResource( 2 )
+position = Vector2(138, 117)
+texture = SubResource("2")
 hframes = 9
 vframes = 5
-frame = 4
+frame = 2
 
-[node name="BodyAnimations" type="AnimationPlayer" parent="ParallaxBackground/CharacterLayer/Body"]
+[node name="BodyAnimations" type="AnimationPlayer" parent="ParallaxBackground/CharacterLayer/Body" unique_id=321487257]
 root_node = NodePath("../..")
-autoplay = "idle"
-anims/RESET = SubResource( 6 )
-anims/idle = SubResource( 7 )
+libraries/ = SubResource("AnimationLibrary_xif3j")
+autoplay = &"idle"
 
-[node name="TitlePivot" type="Node2D" parent="ParallaxBackground/CharacterLayer"]
-position = Vector2( 0, -71 )
+[node name="TitlePivot" type="Node2D" parent="ParallaxBackground/CharacterLayer" unique_id=2094013989]
+position = Vector2(144, 24)
 
-[node name="MarginContainer" type="MarginContainer" parent="ParallaxBackground/CharacterLayer/TitlePivot"]
-grow_horizontal = 2
-
-[node name="Panel" type="Panel" parent="ParallaxBackground/CharacterLayer/TitlePivot/MarginContainer"]
-self_modulate = Color( 0.823529, 0.823529, 0.823529, 1 )
-offset_right = 75.0
-offset_bottom = 24.0
-grow_horizontal = 2
-theme_override_styles/panel = SubResource( 8 )
-
-[node name="Title" type="Label" parent="ParallaxBackground/CharacterLayer/TitlePivot/MarginContainer"]
-offset_right = 75.0
-offset_bottom = 24.0
-grow_horizontal = 2
-theme_override_colors/font_color = Color( 1, 0.772549, 0, 1 )
-theme_override_fonts/font = ExtResource( 2 )
-text = "Deserted"
-align = 1
-valign = 1
-
-[node name="MouseCamera" type="Camera2D" parent="."]
-position = Vector2( 144, 81 )
-current = true
-zoom = Vector2( 2, 2 )
-position_smoothing_enabled = true
-script = ExtResource( 6 )
-movement_strength = 0.25
-
-[node name="StartAnimation" type="AnimationPlayer" parent="."]
-anims/RESET = SubResource( 14 )
-anims/start = SubResource( 13 )
-
-[node name="BGM" type="AudioStreamPlayer" parent="."]
-stream = ExtResource( 12 )
-autoplay = true
-bus = "Music"
-
-[node name="StartLayer" type="AudioStreamPlayer" parent="."]
-stream = ExtResource( 13 )
-
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
-
-[node name="Container" type="Control" parent="CanvasLayer"]
+[node name="MarginContainer" type="MarginContainer" parent="ParallaxBackground/CharacterLayer/TitlePivot" unique_id=2031259818]
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Buttons" type="VBoxContainer" parent="CanvasLayer/Container"]
+[node name="Panel" type="Panel" parent="ParallaxBackground/CharacterLayer/TitlePivot/MarginContainer" unique_id=260555341]
+self_modulate = Color(0.823529, 0.823529, 0.823529, 1)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_tkluq")
+
+[node name="Title" type="Label" parent="ParallaxBackground/CharacterLayer/TitlePivot/MarginContainer" unique_id=1672172097]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_a078r")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_a078r")
+text = "REPLACE THIS NAME"
+label_settings = SubResource("LabelSettings_t4mfc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MouseCamera" type="Camera2D" parent="." unique_id=780550524]
+position = Vector2(144, 81)
+position_smoothing_enabled = true
+script = ExtResource("6")
+movement_strength = 0.25
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1618079443]
+
+[node name="Container" type="Control" parent="CanvasLayer" unique_id=68206887]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Buttons" type="VBoxContainer" parent="CanvasLayer/Container" unique_id=406094713]
+layout_mode = 1
+anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_left = 21.0
-offset_top = -4.0
-offset_right = 129.0
-offset_bottom = 42.0
+offset_left = 11.0
+offset_top = -6.0
+offset_right = 102.0
+offset_bottom = 44.0
+grow_vertical = 2
 mouse_filter = 2
 alignment = 1
 
-[node name="StartButton" type="Button" parent="CanvasLayer/Container/Buttons"]
-offset_right = 108.0
-offset_bottom = 23.0
-theme_override_fonts/font = ExtResource( 3 )
-theme_override_styles/hover = SubResource( 9 )
-theme_override_styles/pressed = SubResource( 10 )
-theme_override_styles/focus = SubResource( 11 )
-theme_override_styles/disabled = SubResource( 12 )
-theme_override_styles/normal = SubResource( 1 )
+[node name="StartButton" type="Button" parent="CanvasLayer/Container/Buttons" unique_id=859262959]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3")
+theme_override_styles/normal = SubResource("StyleBoxFlat_xif3j")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_xif3j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5a1cm")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_5a1cm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tkec7")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_tkec7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_tkec7")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_tkec7")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_tkluq")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_tkluq")
+theme_override_styles/focus = SubResource("StyleBoxFlat_a078r")
 text = "Start"
 
-[node name="OptionsButton" type="Button" parent="CanvasLayer/Container/Buttons"]
-offset_top = 27.0
-offset_right = 108.0
-offset_bottom = 50.0
-theme_override_fonts/font = ExtResource( 3 )
-theme_override_styles/hover = SubResource( 9 )
-theme_override_styles/pressed = SubResource( 10 )
-theme_override_styles/focus = SubResource( 11 )
-theme_override_styles/disabled = SubResource( 12 )
-theme_override_styles/normal = SubResource( 1 )
+[node name="OptionButtton" type="Button" parent="CanvasLayer/Container/Buttons" unique_id=857859516]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3")
+theme_override_styles/normal = SubResource("StyleBoxFlat_xif3j")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_xif3j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5a1cm")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_5a1cm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tkec7")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_tkec7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_tkec7")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_tkec7")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_tkluq")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_tkluq")
+theme_override_styles/focus = SubResource("StyleBoxFlat_a078r")
 text = "Options"
 
-[node name="ExitButton" type="Button" parent="CanvasLayer/Container/Buttons"]
-offset_top = 54.0
-offset_right = 108.0
-offset_bottom = 77.0
-theme_override_fonts/font = ExtResource( 3 )
-theme_override_styles/hover = SubResource( 9 )
-theme_override_styles/pressed = SubResource( 10 )
-theme_override_styles/focus = SubResource( 11 )
-theme_override_styles/disabled = SubResource( 12 )
-theme_override_styles/normal = SubResource( 1 )
+[node name="ExitButton" type="Button" parent="CanvasLayer/Container/Buttons" unique_id=1593841260]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3")
+theme_override_styles/normal = SubResource("StyleBoxFlat_xif3j")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_xif3j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5a1cm")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_5a1cm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tkec7")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_tkec7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_tkec7")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_tkec7")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_tkluq")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_tkluq")
+theme_override_styles/focus = SubResource("StyleBoxFlat_a078r")
 text = "Exit"
 
-[node name="OptionsMenu" parent="CanvasLayer" instance=ExtResource( 11 )]
-visible = false
-
-[node name="FadeRect" type="ColorRect" parent="CanvasLayer"]
-visible = false
+[node name="OptionsMenu" type="Control" parent="CanvasLayer" unique_id=414275349]
+layout_mode = 3
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color( 0, 0, 0, 0 )
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("11_a078r")
 
-[connection signal="pressed" from="CanvasLayer/Container/Buttons/StartButton" to="." method="_on_StartButton_pressed"]
-[connection signal="pressed" from="CanvasLayer/Container/Buttons/OptionsButton" to="CanvasLayer/OptionsMenu" method="show"]
-[connection signal="pressed" from="CanvasLayer/Container/Buttons/ExitButton" to="." method="_on_ExitButton_pressed"]
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/OptionsMenu" unique_id=689868121]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.011764706, 0.011764706, 0.011764706, 0.2509804)
 
-[editable path="DefaultBackground"]
+[node name="MainPanel" type="Panel" parent="CanvasLayer/OptionsMenu" unique_id=1486775640]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = 20.0
+offset_right = -50.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_t4mfc")
+
+[node name="Label" type="Label" parent="CanvasLayer/OptionsMenu/MainPanel" unique_id=1125620374]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+offset_top = 6.0
+offset_right = -1.0
+offset_bottom = 29.0
+theme_override_fonts/font = ExtResource("3")
+text = "Options"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/OptionsMenu/MainPanel" unique_id=712859536]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 27.0
+offset_right = -6.0
+offset_bottom = -31.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/OptionsMenu/MainPanel/ScrollContainer" unique_id=581604752]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ActionInput1" parent="CanvasLayer/OptionsMenu/MainPanel/ScrollContainer/VBoxContainer" unique_id=1803677006 instance=ExtResource("12_t4mfc")]
+layout_mode = 2
+action_input = "A"
+action_name = "Move Left"
+
+[node name="ActionInput2" parent="CanvasLayer/OptionsMenu/MainPanel/ScrollContainer/VBoxContainer" unique_id=491116345 instance=ExtResource("12_t4mfc")]
+layout_mode = 2
+action_input = "W"
+action_name = "Saltar"
+
+[node name="ActionInput3" parent="CanvasLayer/OptionsMenu/MainPanel/ScrollContainer/VBoxContainer" unique_id=1235519772 instance=ExtResource("12_t4mfc")]
+layout_mode = 2
+action_input = "D"
+action_name = "Move Right"
+
+[node name="ReturnButton" type="Button" parent="CanvasLayer/OptionsMenu/MainPanel" unique_id=564995824]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -28.0
+offset_top = -28.0
+offset_right = 27.0
+offset_bottom = -5.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("3")
+theme_override_styles/normal = SubResource("StyleBoxFlat_xif3j")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_xif3j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5a1cm")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_5a1cm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tkec7")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_tkec7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_tkec7")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_tkec7")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_tkluq")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_tkluq")
+theme_override_styles/focus = SubResource("StyleBoxFlat_a078r")
+text = "Return"
+
+[node name="Background" type="AudioStreamPlayer2D" parent="." unique_id=217677437]
+stream = ExtResource("13_pxlw4")
+autoplay = true
+
+[connection signal="pressed" from="CanvasLayer/Container/Buttons/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Container/Buttons/OptionButtton" to="CanvasLayer/OptionsMenu" method="show"]
+[connection signal="pressed" from="CanvasLayer/Container/Buttons/ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/OptionsMenu/MainPanel/ReturnButton" to="CanvasLayer/OptionsMenu" method="_on_return_button_pressed"]

@@ -1,4 +1,4 @@
-extends AbstractStateMachine
+extends "res://src/game/entities/AbstractStateMachine.gd"
 
 
 func notify_body_entered(body: Node) -> void:

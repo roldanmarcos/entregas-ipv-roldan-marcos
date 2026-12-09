@@ -9,25 +9,22 @@ signal return_selected()
 
 func _ready() -> void:
 	hide()
-	GameState.connect("current_player_changed", Callable(self, "_on_current_player_changed"))
+	GameState.current_player_changed.connect(_on_current_player_changed)
 
 
 func _on_current_player_changed(player: Player) -> void:
-	player.connect("hp_changed", Callable(self, "_on_hp_changed"))
+	player.hp_changed.connect(_on_hp_changed)
 	_on_hp_changed(player.hp, player.max_hp)
 
 
-func _on_hp_changed(hp: int, hp_max: int) -> void:
+func _on_hp_changed(hp: int, _hp_max: int) -> void:
 	if hp == 0:
 		show()
 
 
-func _on_RetryButton_pressed() -> void:
-	hide()
-	emit_signal("retry_selected")
+func _on_retry_button_pressed() -> void:
+	retry_selected.emit()
 
 
-func _on_ReturnButton_pressed() -> void:
-	hide()
-	emit_signal("return_selected")
-
+func _on_return_button_pressed() -> void:
+	return_selected.emit()

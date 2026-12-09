@@ -9,28 +9,16 @@ signal return_selected()
 
 func _ready() -> void:
 	hide()
-	GameState.connect("level_won", Callable(self, "_on_level_won"))
+	GameState.level_won.connect(_on_level_won)
 
 
 func _on_level_won() -> void:
 	show()
 
 
-func _on_NextButton_pressed() -> void:
-	hide()
-	emit_signal("next_selected")
+func _on_next_button_pressed() -> void:
+	next_selected.emit()
 
 
-func _on_ReturnButton_pressed() -> void:
-	hide()
-	emit_signal("return_selected")
-
-
-func show() -> void:
-	super.show()
-	get_tree().paused = true
-
-
-func hide() -> void:
-	super.hide()
-	get_tree().paused = false
+func _on_return_button_pressed() -> void:
+	return_selected.emit()

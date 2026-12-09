@@ -23,7 +23,7 @@ var character: Node: set = _set_character
 
 ## La lista completa de nodos de estado que conforman la máquina.
 ## Si un nodo no se agrega a la lista, no se lo tendrá en cuenta.
-@export var STATES_LIST # (Array, NodePath)
+@export var STATES_LIST: Array[NodePath] = []
 var states_map = {}
 
 var current_state = null

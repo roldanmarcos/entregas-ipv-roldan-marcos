@@ -12,18 +12,17 @@ extends Node2D
 var direction: Vector2
 
 
-func initialize(container: Node, spawn_position: Vector2, direction: Vector2) -> void:
-	container.add_child(self)
-	self.direction = direction
+func initialize(spawn_position: Vector2, p_direction: Vector2) -> void:
+	self.direction = p_direction
 	global_position = spawn_position
 	rotation = direction.angle()
-	effect_anim.play("effect")
+	effect_anim.play(&"effect")
 
 
-func _on_EffectArea_body_entered(body: Node) -> void:
-	if body.has_method("notify_hit"):
+func _on_effect_area_body_entered(body: Node2D) -> void:
+	if body.has_method(&"notify_hit"):
 		body.notify_hit(-push_damage)
-	if "velocity" in body:
+	if &"velocity" in body:
 		body.velocity += direction * push_force
 
 

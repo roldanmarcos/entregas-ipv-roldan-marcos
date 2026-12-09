@@ -20,7 +20,7 @@ func _ready() -> void:
 	## contexto se está ejecutando, si en runtime del juego o en el contexto
 	## del editor.
 	if Engine.is_editor_hint():
-		update()
+		queue_redraw()
 	else:
 		call_deferred("_initialize")
 
@@ -29,7 +29,7 @@ func _ready() -> void:
 ## de nunca llamarla en contexto del editor, solo en runtime.
 func _initialize() -> void:
 	for i in amount:
-		var turret_instance: EnemyTurret = turret_scene.instance()
+		var turret_instance: EnemyTurret = turret_scene.instantiate()
 		var turret_pos: Vector2 = Vector2(randf_range(global_position.x, global_position.x + extents.x), randf_range(global_position.y, global_position.y + extents.y))
 		turret_instance.initialize(self, turret_pos, self)
 		# Seteamos el nodo de pathfinding que utiliza la IA en cuestión
@@ -43,7 +43,7 @@ func _set_extents(value: Vector2) -> void:
 	
 	## Aquí decimos "si estás en contexto del editor, manda un aviso de redibujado"
 	if Engine.is_editor_hint():
-		update()
+		queue_redraw()
 
 
 ## Función primitiva de dibujo

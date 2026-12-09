@@ -3,12 +3,11 @@ extends Node2D
 @onready var direction_raycast: RayCast2D = $DirectionRaycast
 @onready var cuts_animation: AnimationPlayer = $CutsAnimation
 
-@export var damage: int = 2.0
+@export var damage: int = 2
 @export var push_force: float = 200.0
 
 
-func initialize(container: Node, spawn_position: Vector2, direction: Vector2) -> void:
-	container.add_child(self)
+func initialize(spawn_position: Vector2, _direction: Vector2) -> void:
 	global_position = spawn_position
 	_determine_end_point()
 	cuts_animation.play("cuts")
@@ -30,9 +29,9 @@ func _remove() -> void:
 	get_parent().remove_child(self)
 	queue_free()
 
-func _on_CutsArea_body_entered(body: Node) -> void:
-	if body.has_method("notify_hit"):
-		body.notify_hit(-damage)
-	if "velocity" in body && body is Node2D:
-		body.velocity += global_position.direction_to(body.global_position) * push_force
 
+func _on_cuts_area_body_entered(body: Node2D) -> void:
+	if body.has_method(&"notify_hit"):
+		body.notify_hit(-damage)
+	if &"velocity" in body && body is Node2D:
+		body.velocity += global_position.direction_to(body.global_position) * push_force

@@ -8,18 +8,17 @@ extends Node2D
 @onready var hitbox: Area2D = $Hitbox
 @onready var projectile_animations: AnimationPlayer = $ProjectileAnimations
 
-@export var damage: int = 1.0
-@export var VELOCITY: float = 800.0
+@export var damage: int = 1
+@export var velocity: float = 800.0
 
 var direction: Vector2
 
 
-func initialize(container: Node, spawn_position: Vector2, direction: Vector2) -> void:
-	container.add_child(self)
-	self.direction = direction
+func initialize(spawn_position: Vector2, shoot_direction: Vector2) -> void:
+	self.direction = shoot_direction
 	global_position = spawn_position
 	rotation = direction.angle()
-	lifetime_timer.connect("timeout", Callable(self, "_on_lifetime_timer_timeout"))
+	lifetime_timer.timeout.connect(_on_lifetime_timer_timeout)
 	lifetime_timer.start()
 	
 	## Ahora definimos que la implementación de proyectiles usará un AnimationPlayer
@@ -37,7 +36,7 @@ func initialize(container: Node, spawn_position: Vector2, direction: Vector2) ->
 
 
 func _physics_process(delta: float) -> void:
-	position += direction * VELOCITY * delta
+	position += direction * velocity * delta
 
 
 func _on_lifetime_timer_timeout() -> void:
@@ -59,14 +58,7 @@ func _remove() -> void:
 	queue_free()
 
 
-func _on_Hitbox_body_entered(body: Node) -> void:
+func _on_hitbox_body_entered(body: Node2D) -> void:
 	if body.has_method("notify_hit"):
 		body.notify_hit(-damage)
-	remove()
-
-
-
-func _on_Hitbox_area_entered(area: Area2D) -> void:
-	if area.has_method("notify_hit"):
-		area.notify_hit(-damage)
 	remove()

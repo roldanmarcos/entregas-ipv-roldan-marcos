@@ -1,6 +1,6 @@
 extends Node2D
 
-## Escena genérica portadora de armas (Le revocaron la licencia /s)
+## Escena genérica portadora de armas (Le revocaron la licencia /j)
 ## Puede presentar el ícono del arma y almacena la escena del arma
 ## para cedersela al Player al agarrarlo.
 
@@ -10,7 +10,6 @@ extends Node2D
 
 @onready var weapon_icon: TextureRect = $"%WeaponIcon"
 @onready var pickup_animation: AnimationPlayer = $PickupAnimation
-@onready var weapon_tutorial_pivot: Node2D = $WeaponTutorialPivot
 
 @export var weapon_scene: PackedScene
 
@@ -21,11 +20,7 @@ func _ready() -> void:
 	## Instanciamos una vez el arma para recuperar la información
 	## que necesitamos al arrancar.
 	var weapon: AbstractWeapon = weapon_scene.instantiate()
-	
 	weapon_icon.texture = weapon.weapon_icon
-	if weapon.weapon_tutorial != null:
-		weapon_tutorial_pivot.add_child(weapon.weapon_tutorial.instantiate())
-	
 	weapon.queue_free()
 	pickup_animation.play("idle")
 

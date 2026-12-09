@@ -12,15 +12,14 @@ extends Node2D
 @onready var cut_line: Line2D = $CutLine
 
 
-func initialize(container: Node, start_position: Vector2, end_position: Vector2, direction: Vector2) -> void:
-	container.add_child(self)
+func initialize(start_position: Vector2, end_position: Vector2, direction: Vector2) -> void:
 	global_position = start_position
 	start_pivot.global_position = start_position
 	end_pivot.global_position = end_position
 	start_pivot.rotation = direction.angle()
 	end_pivot.rotation = start_pivot.rotation
 	cut_line.points = [cut_line.to_local(start_position), cut_line.to_local(end_position)]
-	dash_animation.play("dash")
+	dash_animation.play(&"dash")
 
 
 func _remove() -> void:

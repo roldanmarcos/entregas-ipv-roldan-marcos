@@ -12,11 +12,10 @@ extends Node2D
 @export var push_force: float = 1000.0
 
 
-func initialize(container: Node, spawn_position: Vector2, direction: Vector2) -> void:
-	container.add_child(self)
+func initialize(spawn_position: Vector2, _direction: Vector2) -> void:
 	global_position = spawn_position
 	_determine_end_point()
-	explosion_animation.play("explosion")
+	explosion_animation.play(&"explosion")
 
 
 func _determine_end_point() -> void:
@@ -37,7 +36,7 @@ func _remove() -> void:
 
 
 func _on_ExplosionArea_body_entered(body: Node) -> void:
-	if body.has_method("notify_hit"):
+	if body.has_method(&"notify_hit"):
 		body.notify_hit(-damage)
-	if "velocity" in body && body is Node2D:
+	if &"velocity" in body && body is Node2D:
 		body.velocity += global_position.direction_to(body.global_position) * push_force
