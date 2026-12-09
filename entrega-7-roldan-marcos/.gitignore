@@ -1,2 +1,4 @@
-.import/
-_build
+# Godot 4+ specific ignores
+.godot/
+.nomedia
+*.tmp

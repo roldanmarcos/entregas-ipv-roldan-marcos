@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dinx3n711ajgj"
+path="res://.godot/imported/Fx 3.ogg-c5323b73cf9479252d2a64d09b307587.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/sound/bgm/Tracks/Fx 3.ogg"
+dest_files=["res://.godot/imported/Fx 3.ogg-c5323b73cf9479252d2a64d09b307587.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

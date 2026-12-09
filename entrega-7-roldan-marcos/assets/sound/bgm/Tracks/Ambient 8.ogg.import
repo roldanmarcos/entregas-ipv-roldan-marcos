@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ccfc4j84lww4c"
+path="res://.godot/imported/Ambient 8.ogg-674e11b7014eb4acca9c770fef342e75.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/sound/bgm/Tracks/Ambient 8.ogg"
+dest_files=["res://.godot/imported/Ambient 8.ogg-674e11b7014eb4acca9c770fef342e75.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
